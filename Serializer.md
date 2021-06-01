@@ -14,6 +14,11 @@ This pattern is reused in this project a few times to achieve some functionaliti
 
 The **Visitor** interface is implemented in the JSONVisitor() class and the visit methods are used in a way that the Serialization of each **JSONValue** is concatenated and originate the final JSON structure string.
 
+
+***
+
+The **Visitor** pattern is also implemented as an example to create the `JSONConditionedVisitor(val filter: (JSONValue) -> Boolean): Visitor` which receives a filter function and constructs a list of **JSONValue** that passes the parameter filter function.
+
 ## Examples
 
 ``` val stringValue = JSONString("I am a JSON string!")
@@ -46,7 +51,7 @@ jsonObject.accept(jsonSerializer)
 println(jsonSerializer.jsonString) 
 ```
 
-You'll get the following output
+You'll get the following output:
 
 ```
 { "number": 4, "boolean": true }
@@ -59,15 +64,41 @@ You'll get the following output
 val numberValue = JSONNumber(4)
 val booleanValue = JSONBoolean(true)
 
-var jsonArray = JSONObject(mutableListOf(numberValue, booleanValue ))
+var jsonArray = JSONArray(mutableListOf(numberValue, booleanValue ))
 
 var jsonSerializer = JSONVisitor()
 jsonArray.accept(jsonSerializer)
 println(jsonSerializer.jsonString) 
 ```
 
-You'll get the following output
+You'll get the following output:
 
 ```
 [ 4, true ]
+```
+
+
+***
+
+
+### For the JSONConditionedVisitor
+
+```
+val numberValue = JSONNumber(4)
+val booleanValue = JSONBoolean(true)
+
+var jsonArray = JSONArray(mutableListOf(numberValue, booleanValue ))
+
+var jsonConditioned = JSONConditionedVisitor() {it -> it is JSONNumber}
+
+jsonArray.accept(jsonConditioned)
+
+println(jsonConditioned.values.toString()) 
+
+```
+
+You'll get the following output:
+
+```
+[JSONNumber(value=4)]
 ```
