@@ -12,8 +12,8 @@ The **JSONLeaf** abstract class is then extended by the following classes, who r
 * **JSONNull** - Null
 
 The **JSONComposite** abstract class is extended by the following classes.
-* **JSONArray** - Has the property _values_, which represents a list of **JSONValue**
-* **JSONObject** - Has the property _values_, which represents a list of **JSONKeyValuePair**, a class that represents a pair of a string _Key_ and a **JSONValue** value
+* **JSONArray** - An unordered collection of values. Has the property _values_, which represents a list of **JSONValue**
+* **JSONObject** - An unordered collection of key/value pairs. Has the property _values_, which represents a list of **JSONKeyValuePair**, a class that represents a pair of a string _Key_ and a **JSONValue** value
 
 
 ***
