@@ -16,7 +16,7 @@ Before you start however, you most likely know this, but you should get acquaint
 The goal of the library is to, first and foremost, present a way to serialize Kotlin objects to JSON strings. 
 
 For this you should take a look at the wiki pages about our:
-* Models
+* [Models](https://github.com/miguel-martins/iscte-mei-ap-jsonlib/wiki/Models)
 * Serializer/Generator
 
 The library also presents a way to visualize a JSON structure, and to customize the viewer's appearance and functionality, with the use of plugins. You can read up on these concepts and classes on the following pages. They should allow you to understand how the library works and how to build your own plugins.
