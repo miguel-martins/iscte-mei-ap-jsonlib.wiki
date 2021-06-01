@@ -19,4 +19,4 @@ The **JSONComposite** abstract class is extended by the following classes.
 ***
 ### Notes about the JSONValue class
 
-The **JSONValue** class has the abstract method _accept(v: Visitor)_, which is implemented by the **JSONObject**, **JSONKeyValuePair**, **JSONArray** and **JSONLeaf** classes. The method will be explained on the next page, which details how a Kotlin class, data type or Collection can be serialized into a JSON string.
+The **JSONValue** class has the abstract method _accept(v: Visitor)_, which is implemented by the **JSONObject**, **JSONKeyValuePair**, **JSONArray** and **JSONLeaf** classes. The method provides a way to generate a String of each structure and ultimately build a string of the whole JSON structure. These methods will be explained and detailed on the following pages.
